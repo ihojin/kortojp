@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>두벌식 일본어 입력기(구글 IME 로마자 테이블) 테스터</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    margin: 20px;
+    background: #f6f7f9;
+    color: #222;
+    line-height: 1.5;
+  }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff;
+    border: 1px solid #d9dde3;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  button {
+    padding: 6px 12px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  button.primary {
+    background: #1a73e8;
+    color: #fff;
+    border-color: #1a73e8;
+  }
+  button:hover { filter: brightness(0.96); }
+  #testInput {
+    width: 100%;
+    height: 170px;
+    padding: 12px;
+    font-size: 20px;
+    border: 2px solid #1a73e8;
+    border-radius: 6px;
+    resize: vertical;
+    font-family: "Meiryo", "Yu Gothic", "Malgun Gothic", sans-serif;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    background: #fff;
+    outline: none;
+  }
+  .buffer-bar {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: #e8f0fe;
+    color: #174ea6;
+    font-family: monospace;
+    font-weight: 600;
+  }
+  .pending {
+    background: #fff3cd;
+    color: #856404;
+    border-bottom: 2px dashed #e0a800;
+  }
+  #tsvEditor {
+    width: 100%;
+    height: 460px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    tab-size: 8;
+    white-space: pre;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #e2e5ea;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f3f6; width: 26%; }
+  code {
+    background: #f1f3f6;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+  }
+  .status { font-size: 12px; color: #188038; margin-left: auto; }
+</style>
+</head>
+<body>
+
+<h1>두벌식 일본어 입력기 (구글 IME 로마자 테이블) 테스터</h1>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <div class="toolbar">
+        <label>
+          <input type="checkbox" id="physicalMode" checked>
+          <b>물리 키보드 캡처</b> (한/영 전환 없이 한글 상태에서도 두벌식 영타로 인식)
+        </label>
+        <button id="clearBtn">지우기</button>
+        <button id="copyOutBtn">출력 복사</button>
+      </div>
+
+      <div id="testInput" tabindex="0" aria-label="일본어 테스트 입력창"></div>
+
+      <div class="buffer-bar">
+        <div>대기 버퍼: <span id="bufView" class="badge">(비어있음)</span></div>
+        <div>마지막 키: <span id="lastKeyView" class="badge">-</span></div>
+        <div style="color:#777;">※ 입력창을 클릭한 뒤 바로 타이핑하세요.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>겹치는 소리 구분 및 입력 시 주의사항</h2>
+      <table>
+        <tr>
+          <th>겹치는 탁음<br>(じ/ず vs ぢ/づ)</th>
+          <td>
+            • <b>ㅈ 행</b> → <code>지(じ)</code>, <code>즈/주(ず)</code>, <code>쟈/쥬/죠(じゃ/じゅ/じょ)</code><br>
+            • <b>ㄷ 행</b> → <code>디(ぢ)</code>, <code>두/드(づ)</code>, <code>댜/듀/됴(ぢゃ/ぢゅ/ぢょ)</code>
+          </td>
+        </tr>
+        <tr>
+          <th>받침 <code>ん</code> 확정</th>
+          <td>
+            • 단어 중간: <b>ㄴ / ㅁ / ㅇ</b> 뒤에 다음 자음을 치면 자동 변환<br>
+            • 같은 자음 연음: <code>으응아</code>, <code>안나</code>, <code>암마</code> 그대로 입력 가능<br>
+            • 문장부호 앞: <code>으응.</code> → <code>ううん。</code> 자동 확정<br>
+            • 단어 끝 단독 확정: <code>ㄴㄴ</code> / <code>ㅁㅁ</code> / <code>ㅇㅇ</code> 두 번 입력 (또는 Space)
+          </td>
+        </tr>
+        <tr>
+          <th>촉음 <code>っ</code></th>
+          <td>
+            • <b>ㄱ / ㅅ / ㄷ / ㅂ</b> 뒤에 자음이나 문장부호가 오면 자동 변환<br>
+            • 예: <code>앗!</code> → <code>あっ!</code>, <code>잇테</code> → <code>いって</code><br>
+            • 단독 입력 시: <code>;ㅅ</code> (<code>;t</code>)
+          </td>
+        </tr>
+        <tr>
+          <th>1글자 대기 현상</th>
+          <td>
+            • <code>오(dh)</code> → <code>와(dhk)</code> 가능성 때문에 1타 대기<br>
+            • <code>우(dn)</code> → <code>워/を(dnj)</code> 가능성 때문에 1타 대기<br>
+            • 다음 글자나 Space/Enter를 누르면 즉시 정상 확정됩니다.
+          </td>
+        </tr>
+        <tr>
+          <th>소문자 단독 입력</th>
+          <td>
+            • 세미콜론(<code>;</code>) + 모음/요음: <code>;아(ぁ)</code> <code>;이(ぃ)</code> <code>;우(ぅ)</code> <code>;에(ぇ)</code> <code>;오(ぉ)</code> <code>;야(ゃ)</code> <code>;유(ゅ)</code> <code>;요(ょ)</code> <code>;ㅅ(っ)</code>
+          </td>
+        </tr>
+        <tr>
+          <th>허용 범위 & 주의</th>
+          <td>
+            • <code>ㅜ/ㅡ</code> 통합, <code>ㅐ/ㅔ</code> 통합 (예: <code>애프루</code> → <code>えぷる</code>)<br>
+            • 쌍자음 허용: <code>ㄲ(か행)</code>, <code>ㅃ(ぱ행)</code>만 지원 (<code>ㄸ/ㅆ/ㅉ</code> 미지원)<br>
+            • 구글 IME 적용 시 기존 로마자 및 <code>z</code> 기호 단축키는 덮어씌워지므로, 적용 전 <b>파일로 내보내기</b>로 원본 백업을 권장합니다.
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <h2 style="margin:0;">로마자 테이블 (TSV)</h2>
+      <button class="primary" id="applyBtn">테이블 적용</button>
+      <button id="downloadBtn">.txt 다운로드 (UTF-8)</button>
+      <span class="status" id="ruleCount"></span>
+    </div>
+    <textarea id="tsvEditor" spellcheck="false"></textarea>
+  </div>
+</div>
+
+<script>
+// 기본 TSV 규칙 생성
+function buildDefaultTSV() {
+  const lines = [
+    // 기본 50음도 (청음)
+    "dk\tあ\t", "dl\tい\t", "dn\tう\t", "dm\tう\t", "dp\tえ\t", "do\tえ\t", "dh\tお\t",
+    "zk\tか\t", "Rk\tか\t", "zl\tき\t", "Rl\tき\t", "zn\tく\t", "zm\tく\t", "Rn\tく\t", "Rm\tく\t",
+    "zp\tけ\t", "zo\tけ\t", "Rp\tけ\t", "Ro\tけ\t", "zh\tこ\t", "Rh\tこ\t",
+    "tk\tさ\t", "tl\tし\t", "tm\tす\t", "tn\tす\t", "tp\tせ\t", "to\tせ\t", "th\tそ\t",
+    "xk\tた\t", "cl\tち\t", "cm\tつ\t", "cn\tつ\t", "xp\tて\t", "xo\tて\t", "xh\tと\t",
+    "sk\tな\t", "sl\tに\t", "sn\tぬ\t", "sm\tぬ\t", "sp\tね\t", "so\tね\t", "sh\tの\t",
+    "gk\tは\t", "gl\tひ\t", "gn\tふ\t", "gm\tふ\t", "gp\tへ\t", "go\tへ\t", "gh\tほ\t",
+    "ak\tま\t", "al\tみ\t", "an\tむ\t", "am\tむ\t", "ap\tめ\t", "ao\tめ\t", "ah\tも\t",
+    "di\tや\t", "db\tゆ\t", "dy\tよ\t",
+    "fk\tら\t", "fl\tり\t", "fn\tる\t", "fm\tる\t", "fp\tれ\t", "fo\tれ\t", "fh\tろ\t",
+    "dhk\tわ\t", "dnj\tを\t",
+    // 탁음 / 반탁음
+    "rk\tが\t", "rl\tぎ\t", "rn\tぐ\t", "rm\tぐ\t", "rp\tげ\t", "ro\tげ\t", "rh\tご\t",
+    "wk\tざ\t", "wl\tじ\t", "wm\tず\t", "wn\tず\t", "wp\tぜ\t", "wo\tぜ\t", "wh\tぞ\t",
+    "ek\tだ\t", "el\tぢ\t", "en\tづ\t", "em\tづ\t", "ep\tで\t", "eo\tで\t", "eh\tど\t",
+    "qk\tば\t", "ql\tび\t", "qn\tぶ\t", "qm\tぶ\t", "qp\tべ\t", "qo\tべ\t", "qh\tぼ\t",
+    "vk\tぱ\t", "Qk\tぱ\t", "vl\tぴ\t", "Ql\tぴ\t", "vn\tぷ\t", "vm\tぷ\t", "Qn\tぷ\t", "Qm\tぷ\t",
+    "vp\tぺ\t", "vo\tぺ\t", "Qp\tぺ\t", "Qo\tぺ\t", "vh\tぽ\t", "Qh\tぽ\t",
+    // 요음
+    "zi\tきゃ\t", "zb\tきゅ\t", "zy\tきょ\t", "Ri\tきゃ\t", "Rb\tきゅ\t", "Ry\tきょ\t",
+    "ti\tしゃ\t", "tb\tしゅ\t", "ty\tしょ\t",
+    "ci\tちゃ\t", "cb\tちゅ\t", "cy\tちょ\t",
+    "si\tにゃ\t", "sb\tにゅ\t", "sy\tにょ\t",
+    "gi\tひゃ\t", "gb\tひゅ\t", "gy\tひょ\t",
+    "ai\tみゃ\t", "ab\tみゅ\t", "ay\tみょ\t",
+    "fi\tりゃ\t", "fb\tりゅ\t", "fy\tりょ\t",
+    "ri\tぎゃ\t", "rb\tぎゅ\t", "ry\tぎょ\t",
+    "wi\tじゃ\t", "wb\tじゅ\t", "wy\tじょ\t",
+    "ei\tぢゃ\t", "eb\tぢゅ\t", "ey\tぢょ\t",
+    "qi\tびゃ\t", "qb\tびゅ\t", "qy\tびょ\t",
+    "vi\tぴゃ\t", "vb\tぴゅ\t", "vy\tぴょ\t", "Qi\tぴゃ\t", "Qb\tぴゅ\t", "Qy\tぴょ\t",
+    // 소문자
+    ";dk\tぁ\t", ";dl\tぃ\t", ";dn\tぅ\t", ";dm\tぅ\t", ";dp\tぇ\t", ";do\tぇ\t", ";dh\tぉ\t",
+    ";di\tゃ\t", ";db\tゅ\t", ";dy\tょ\t", ";t\tっ\t",
+    // 받침 ん 단독 확정 및 동일 자음 연음 (으응아, 안나, 암마)
+    "ss\tん\t", "aa\tん\t", "dd\tん\t",
+    "ddk\tんあ\t", "ddl\tんい\t", "ddn\tんう\t", "ddm\tんう\t", "ddp\tんえ\t", "ddo\tんえ\t", "ddh\tんお\t",
+    "ddi\tんや\t", "ddb\tんゆ\t", "ddy\tんよ\t", "ddhk\tんわ\t", "ddnj\tんを\t",
+    "ssk\tんな\t", "ssl\tんに\t", "ssn\tんぬ\t", "ssm\tんぬ\t", "ssp\tんね\t", "sso\tんね\t", "ssh\tんの\t",
+    "ssi\tんにゃ\t", "ssb\tんにゅ\t", "ssy\tんにょ\t",
+    "aak\tんま\t", "aal\tんみ\t", "aan\tんむ\t", "aam\tんむ\t", "aap\tんめ\t", "aao\tんめ\t", "aah\tんも\t",
+    "aai\tんみゃ\t", "aab\tんみゅ\t", "aay\tんみょ\t"
+  ];
+
+  const consonants = ["r","R","s","e","f","a","q","Q","t","d","w","c","z","x","v","g"];
+  const puncts = [".", ",", "-", "[", "]", "/", "!", "?", "~"];
+
+  // 받침 ん (ㄴ/ㅁ/ㅇ + 다른 자음 또는 문장부호)
+  for (const nKey of ["s", "a", "d"]) {
+    for (const c of consonants) {
+      if (c === nKey) continue;
+      lines.push(`${nKey}${c}\tん\t${c}`);
+    }
+    for (const p of puncts) {
+      lines.push(`${nKey}${p}\tん\t${p}`);
+    }
+  }
+
+  // 촉음 っ (ㄱ/ㅅ/ㄷ/ㅂ + 모든 자음 또는 문장부호)
+  for (const tKey of ["r", "t", "e", "q"]) {
+    for (const c of consonants) {
+      lines.push(`${tKey}${c}\tっ\t${c}`);
+    }
+    for (const p of puncts) {
+      lines.push(`${tKey}${p}\tっ\t${p}`);
+    }
+  }
+
+  // 기본 문장부호 및 장음
+  lines.push("-\tー\t", ",\t、\t", ".\t。\t", "[\t「\t", "]\t」\t", "/\t・\t", "~\t〜\t");
+  return lines.join("\n");
+}
+
+// 엔진 상태
+let rules = new Map();
+let prefixes = new Set();
+let committed = "";
+let buffer = "";
+
+const tsvEditor = document.getElementById("tsvEditor");
+const testInput = document.getElementById("testInput");
+const bufView = document.getElementById("bufView");
+const lastKeyView = document.getElementById("lastKeyView");
+const ruleCount = document.getElementById("ruleCount");
+const physicalMode = document.getElementById("physicalMode");
+
+function loadRulesFromTSV(text) {
+  rules = new Map();
+  prefixes = new Set();
+  const lines = text.split(/\r?\n/);
+  for (const raw of lines) {
+    if (!raw.trim()) continue;
+    const parts = raw.split("\t");
+    if (parts.length < 2) continue;
+    const key = parts[0];
+    const out = parts[1];
+    const next = parts[2] || "";
+    if (!key) continue;
+    rules.set(key, { out, next });
+  }
+  for (const key of rules.keys()) {
+    for (let i = 1; i < key.length; i++) {
+      prefixes.add(key.slice(0, i));
+    }
+  }
+  ruleCount.textContent = `규칙 ${rules.size}개 적용됨`;
+}
+
+function processBuffer(flushAll = false) {
+  let guard = 0;
+  while (buffer.length > 0 && guard++ < 100) {
+    if (!flushAll && prefixes.has(buffer)) {
+      break;
+    }
+    if (rules.has(buffer)) {
+      const { out, next } = rules.get(buffer);
+      committed += out;
+      buffer = next;
+      continue;
+    }
+    let matchedLen = 0;
+    for (let i = buffer.length - 1; i >= 1; i--) {
+      if (rules.has(buffer.slice(0, i))) {
+        matchedLen = i;
+        break;
+      }
+    }
+    if (matchedLen > 0) {
+      const key = buffer.slice(0, matchedLen);
+      const rest = buffer.slice(matchedLen);
+      const { out, next } = rules.get(key);
+      committed += out;
+      buffer = next + rest;
+      continue;
+    }
+    committed += buffer[0];
+    buffer = buffer.slice(1);
+  }
+}
+
+function render() {
+  testInput.innerHTML = "";
+  testInput.appendChild(document.createTextNode(committed));
+  if (buffer) {
+    const span = document.createElement("span");
+    span.className = "pending";
+    span.textContent = buffer;
+    testInput.appendChild(span);
+  }
+  bufView.textContent = buffer || "(비어있음)";
+  testInput.scrollTop = testInput.scrollHeight;
+}
+
+function mapCodeToChar(e) {
+  const code = e.code;
+  const shift = e.shiftKey;
+  if (code.startsWith("Key") && code.length === 4) {
+    const ch = code[3].toLowerCase();
+    return shift ? ch.toUpperCase() : ch;
+  }
+  const shiftDigits = {
+    Digit1: "!", Digit2: "@", Digit3: "#", Digit4: "$", Digit5: "%",
+    Digit6: "^", Digit7: "&", Digit8: "*", Digit9: "(", Digit0: ")"
+  };
+  if (code in shiftDigits) {
+    return shift ? shiftDigits[code] : code.slice(5);
+  }
+  const punctMap = {
+    Minus: shift ? "_" : "-",
+    Equal: shift ? "+" : "=",
+    BracketLeft: shift ? "{" : "[",
+    BracketRight: shift ? "}" : "]",
+    Semicolon: shift ? ":" : ";",
+    Quote: shift ? '"' : "'",
+    Comma: shift ? "<" : ",",
+    Period: shift ? ">" : ".",
+    Slash: shift ? "?" : "/",
+    Backquote: shift ? "~" : "`",
+    Backslash: shift ? "|" : "\\"
+  };
+  return punctMap[code] || null;
+}
+
+testInput.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+  if (e.key === "Backspace") {
+    e.preventDefault();
+    if (buffer.length > 0) {
+      buffer = buffer.slice(0, -1);
+    } else {
+      committed = committed.slice(0, -1);
+    }
+    lastKeyView.textContent = "Backspace";
+    render();
+    return;
+  }
+
+  if (e.key === "Enter") {
+    e.preventDefault();
+    processBuffer(true);
+    committed += "\n";
+    lastKeyView.textContent = "Enter";
+    render();
+    return;
+  }
+
+  if (e.key === " " || e.code === "Space") {
+    e.preventDefault();
+    processBuffer(true);
+    committed += " ";
+    lastKeyView.textContent = "Space";
+    render();
+    return;
+  }
+
+  let ch = null;
+  if (physicalMode.checked) {
+    ch = mapCodeToChar(e);
+  } else if (e.key.length === 1) {
+    ch = e.key;
+  }
+
+  if (ch !== null) {
+    e.preventDefault();
+    lastKeyView.textContent = `${ch} (${e.code})`;
+    buffer += ch;
+    processBuffer(false);
+    render();
+  }
+});
+
+document.getElementById("applyBtn").addEventListener("click", () => {
+  loadRulesFromTSV(tsvEditor.value);
+  buffer = "";
+  render();
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  committed = "";
+  buffer = "";
+  render();
+  testInput.focus();
+});
+
+document.getElementById("copyOutBtn").addEventListener("click", () => {
+  processBuffer(true);
+  render();
+  navigator.clipboard.writeText(committed);
+});
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  const blob = new Blob([tsvEditor.value], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "google_ime_dubeolsik_jp.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// 초기화
+tsvEditor.value = buildDefaultTSV();
+loadRulesFromTSV(tsvEditor.value);
+render();
+</script>
+</body>
+</html>
