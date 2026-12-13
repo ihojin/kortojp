@@ -58,6 +58,25 @@ class RomajiEngine {
     return { committed, buffer: buf };
   }
 
+  feedString(currentBuffer, str) {
+    let committed = "";
+    let buf = currentBuffer;
+    for (const ch of str) {
+      if (ch === " " || ch === "\n") {
+        if (buf) {
+          committed += this.flush(buf);
+          buf = "";
+        }
+        committed += ch;
+      } else {
+        const res = this.feedChar(buf, ch);
+        committed += res.committed;
+        buf = res.buffer;
+      }
+    }
+    return { committed, buffer: buf };
+  }
+
   flush(currentBuffer) {
     if (!currentBuffer) return "";
     let committed = "";
@@ -83,6 +102,39 @@ class RomajiEngine {
     }
     return committed;
   }
+}
+
+// 한글 → 두벌식 영타 역변환 (모바일 입력 바용)
+const CHO_KEYS = ['r','R','s','e','E','f','a','q','Q','t','T','d','w','W','c','z','x','v','g'];
+const JUNG_KEYS = ['k','o','i','O','j','p','u','P','h','hk','ho','hl','y','n','nj','np','nl','b','m','ml','l'];
+const JONG_KEYS = ['','r','R','rt','s','sw','sg','e','f','fr','fa','fq','ft','fx','fv','fg','a','q','qt','t','T','d','w','c','z','x','v','g'];
+const JAMO_MAP = {
+  'ㄱ':'r','ㄲ':'R','ㄳ':'rt','ㄴ':'s','ㄵ':'sw','ㄶ':'sg','ㄷ':'e','ㄸ':'E','ㄹ':'f',
+  'ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅁ':'a',
+  'ㅂ':'q','ㅃ':'Q','ㅄ':'qt','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c',
+  'ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g',
+  'ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h',
+  'ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl',
+  'ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l'
+};
+
+function hangulToDubeolsik(str) {
+  let out = "";
+  for (const ch of str) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      const idx = code - 0xAC00;
+      const cho = Math.floor(idx / 588);
+      const jung = Math.floor((idx % 588) / 28);
+      const jong = idx % 28;
+      out += CHO_KEYS[cho] + JUNG_KEYS[jung] + JONG_KEYS[jong];
+    } else if (ch in JAMO_MAP) {
+      out += JAMO_MAP[ch];
+    } else {
+      out += ch;
+    }
+  }
+  return out;
 }
 
 function mapEventToChar(e, isPhysicalMode) {
@@ -119,6 +171,7 @@ let keyHistory = [];
 let currentFileName = "google_ime_dubeolsik_jp.txt";
 
 const editorBox = document.getElementById('editorBox');
+const mobileInput = document.getElementById('mobileInput');
 const placeholderText = document.getElementById('placeholderText');
 const committedEl = document.getElementById('committedText');
 const bufferEl = document.getElementById('bufferText');
@@ -141,12 +194,36 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
 }
 
+function getPreviewState() {
+  const draft = mobileInput ? mobileInput.value : "";
+  if (!draft) return { committed: committedStr, buffer: bufferStr };
+  const keys = hangulToDubeolsik(draft);
+  const res = engine.feedString(bufferStr, keys);
+  return { committed: committedStr + res.committed, buffer: res.buffer };
+}
+
+function commitMobileDraft(flushBuffer = false) {
+  if (mobileInput && mobileInput.value) {
+    const keys = hangulToDubeolsik(mobileInput.value);
+    const res = engine.feedString(bufferStr, keys);
+    committedStr += res.committed;
+    bufferStr = res.buffer;
+    mobileInput.value = "";
+  }
+  if (flushBuffer && bufferStr) {
+    committedStr += engine.flush(bufferStr);
+    bufferStr = "";
+  }
+}
+
 function renderEditor() {
-  committedEl.textContent = committedStr;
-  bufferEl.textContent = bufferStr;
-  statusBufferEl.textContent = bufferStr || '-';
+  const { committed, buffer } = getPreviewState();
+  committedEl.textContent = committed;
+  bufferEl.textContent = buffer;
+  statusBufferEl.textContent = buffer || '-';
   statusKeyLogEl.textContent = keyHistory.length > 0 ? keyHistory.join(' ') : '-';
-  placeholderText.classList.toggle('hidden', committedStr.length > 0 || bufferStr.length > 0);
+  placeholderText.classList.toggle('hidden', committed.length > 0 || buffer.length > 0);
+  editorBox.scrollTop = editorBox.scrollHeight;
 }
 
 function pushKeyLog(label) {
@@ -159,6 +236,7 @@ function applyTextTable(text, fileName = null) {
   const count = engine.loadTsv(text);
   ruleCountBadge.textContent = `로드된 규칙: ${count}개`;
   bufferStr = "";
+  if (mobileInput) mobileInput.value = "";
   renderEditor();
   if (fileName) {
     currentFileName = fileName;
@@ -168,7 +246,6 @@ function applyTextTable(text, fileName = null) {
   } else {
     showToast(`테이블 적용 완료 (${count}개 규칙)`);
   }
-  editorBox.focus();
 }
 
 function readUploadedFile(file) {
@@ -196,14 +273,8 @@ dropZone.addEventListener('drop', (e) => {
   readUploadedFile(e.dataTransfer.files[0]);
 });
 
-editorBox.addEventListener('focus', () => caretEl.classList.remove('hidden'));
-editorBox.addEventListener('blur', () => caretEl.classList.add('hidden'));
-
 function convertToKatakana() {
-  if (bufferStr) {
-    committedStr += engine.flush(bufferStr);
-    bufferStr = "";
-  }
+  commitMobileDraft(true);
   committedStr = committedStr.replace(/[\u3041-\u3096]/g, (ch) =>
     String.fromCharCode(ch.charCodeAt(0) + 0x60)
   );
@@ -211,6 +282,14 @@ function convertToKatakana() {
   renderEditor();
   showToast('가타카나로 변환되었습니다.');
 }
+
+// 1) PC 물리 키보드 전용 (#editorBox)
+editorBox.addEventListener('focus', () => {
+  commitMobileDraft(false);
+  caretEl.classList.remove('hidden');
+  renderEditor();
+});
+editorBox.addEventListener('blur', () => caretEl.classList.add('hidden'));
 
 editorBox.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -256,19 +335,80 @@ editorBox.addEventListener('keydown', (e) => {
   }
 });
 
+// 2) 모바일 가상 키보드 전용 (#mobileInput)
+if (mobileInput) {
+  mobileInput.addEventListener('focus', () => caretEl.classList.remove('hidden'));
+  mobileInput.addEventListener('blur', () => {
+    commitMobileDraft(false);
+    caretEl.classList.add('hidden');
+    renderEditor();
+  });
+
+  mobileInput.addEventListener('keydown', (e) => {
+    if (e.key === 'F7') {
+      e.preventDefault();
+      convertToKatakana();
+      return;
+    }
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      commitMobileDraft(true);
+      committedStr += "\n";
+      pushKeyLog('Enter');
+      renderEditor();
+      return;
+    }
+    if (e.key === 'Backspace' && mobileInput.value.length === 0) {
+      e.preventDefault();
+      if (bufferStr.length > 0) bufferStr = bufferStr.slice(0, -1);
+      else if (committedStr.length > 0) committedStr = committedStr.slice(0, -1);
+      pushKeyLog('BS');
+      renderEditor();
+    }
+  });
+
+  mobileInput.addEventListener('beforeinput', (e) => {
+    if (e.inputType === 'deleteContentBackward' && mobileInput.value.length === 0) {
+      e.preventDefault();
+      if (bufferStr.length > 0) bufferStr = bufferStr.slice(0, -1);
+      else if (committedStr.length > 0) committedStr = committedStr.slice(0, -1);
+      pushKeyLog('BS');
+      renderEditor();
+    }
+  });
+
+  mobileInput.addEventListener('input', (e) => {
+    const val = mobileInput.value;
+    if (e.data) pushKeyLog(e.data);
+    if (val.endsWith(' ') || !e.isComposing) {
+      commitMobileDraft(false);
+    }
+    renderEditor();
+  });
+
+  mobileInput.addEventListener('compositionend', () => {
+    if (mobileInput.value) {
+      commitMobileDraft(false);
+      renderEditor();
+    }
+  });
+}
+
 document.getElementById('katakanaBtn').addEventListener('click', () => {
   convertToKatakana();
   editorBox.focus();
 });
 document.getElementById('clearBtn').addEventListener('click', () => {
   committedStr = ""; bufferStr = ""; keyHistory = [];
+  if (mobileInput) mobileInput.value = "";
   renderEditor();
   editorBox.focus();
 });
 document.getElementById('copyOutputBtn').addEventListener('click', () => {
-  const fullText = committedStr + engine.flush(bufferStr);
-  if (!fullText) return showToast('복사할 내용이 없습니다.');
-  navigator.clipboard.writeText(fullText).then(() => showToast('결과가 복사되었습니다.'));
+  commitMobileDraft(true);
+  renderEditor();
+  if (!committedStr) return showToast('복사할 내용이 없습니다.');
+  navigator.clipboard.writeText(committedStr).then(() => showToast('결과가 복사되었습니다.'));
 });
 document.getElementById('applyTableBtn').addEventListener('click', () => {
   applyTextTable(tsvTextarea.value);
