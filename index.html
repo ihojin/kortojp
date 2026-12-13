@@ -1,3 +1,6 @@
+요청하신 모든 규칙(단독 `ん` 확정, 특수문자, 특수 소문자, 고어, 외래어 조합)을 반영한 최종 `ime_test.html` 코드입니다. 메모장에 **UTF-8**로 저장해 브라우저에서 열고 `.txt 다운로드 (UTF-8)`로 TSV 파일을 받으시면 됩니다.
+
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -88,7 +91,7 @@
   }
   #tsvEditor {
     width: 100%;
-    height: 460px;
+    height: 540px;
     font-family: ui-monospace, Consolas, monospace;
     font-size: 12.5px;
     padding: 10px;
@@ -157,40 +160,40 @@
         <tr>
           <th>받침 <code>ん</code> 확정</th>
           <td>
-            • 단어 중간: <b>ㄴ / ㅁ / ㅇ</b> 뒤에 다음 자음을 치면 자동 변환<br>
-            • 같은 자음 연음: <code>으응아</code>, <code>안나</code>, <code>암마</code> 그대로 입력 가능<br>
-            • 문장부호 앞: <code>으응.</code> → <code>ううん。</code> 자동 확정<br>
-            • 단어 끝 단독 확정: <code>ㄴㄴ</code> / <code>ㅁㅁ</code> / <code>ㅇㅇ</code> 두 번 입력 (또는 Space)
+            • 단어 끝 단독 확정: <code>ㄴ/ㅁ/ㅇ</code> 치고 바로 Space/Enter (또는 <code>ㄴㄴ/ㅁㅁ/ㅇㅇ</code>)<br>
+            • 단어 중간·문장부호 앞·동일 자음 연음(<code>으응아</code>, <code>안나</code>, <code>암마</code>, <code>으응.</code>) 자동 변환
           </td>
         </tr>
         <tr>
           <th>촉음 <code>っ</code></th>
           <td>
-            • <b>ㄱ / ㅅ / ㄷ / ㅂ</b> 뒤에 자음이나 문장부호가 오면 자동 변환<br>
-            • 예: <code>앗!</code> → <code>あっ!</code>, <code>잇테</code> → <code>いって</code><br>
-            • 단독 입력 시: <code>;ㅅ</code> (<code>;t</code>)
+            • <b>ㄱ / ㅅ / ㄷ / ㅂ</b> 뒤에 자음이나 문장부호가 오면 자동 변환 (예: <code>앗!</code> → <code>あっ!</code>)<br>
+            • 단독 입력: <code>;ㅅ</code> (<code>;t</code>)
           </td>
         </tr>
         <tr>
-          <th>1글자 대기 현상</th>
+          <th>외래어 1타 조합</th>
           <td>
-            • <code>오(dh)</code> → <code>와(dhk)</code> 가능성 때문에 1타 대기<br>
-            • <code>우(dn)</code> → <code>워/を(dnj)</code> 가능성 때문에 1타 대기<br>
-            • 다음 글자나 Space/Enter를 누르면 즉시 정상 확정됩니다.
+            • <b>ㅌ/ㅊ/ㅇ/ㅖ:</b> <code>티(てぃ)</code> <code>투/트(とぅ)</code> <code>튜(てゅ)</code> <code>체/채(ちぇ)</code> <code>위(うぃ)</code> <code>웨/왜(うぇ)</code> <code>셰(しぇ)</code> <code>졔(じぇ)</code><br>
+            • <b>F 발음:</b> <code>화(ふぁ)</code> <code>휘(ふぃ)</code> <code>훼/홰(ふぇ)</code> <code>훠(ふぉ)</code><br>
+            • <b>Q/KW 발음:</b> <code>콰(くぁ)</code> <code>퀴(くぃ)</code> <code>퀘/쾌(くぇ)</code> <code>쿼(くぉ)</code><br>
+            • <b>V 발음:</b> <code>;부/브(ゔ)</code>
           </td>
         </tr>
         <tr>
-          <th>소문자 단독 입력</th>
+          <th>소문자 · 고어 ·<br>특수문자 (<code>;</code>)</th>
           <td>
-            • 세미콜론(<code>;</code>) + 모음/요음: <code>;아(ぁ)</code> <code>;이(ぃ)</code> <code>;우(ぅ)</code> <code>;에(ぇ)</code> <code>;오(ぉ)</code> <code>;야(ゃ)</code> <code>;유(ゅ)</code> <code>;요(ょ)</code> <code>;ㅅ(っ)</code>
+            • 기본 소문자: <code>;아(ぁ)</code> <code>;이(ぃ)</code> <code>;우(ぅ)</code> <code>;에(ぇ)</code> <code>;오(ぉ)</code> <code>;야(ゃ)</code> <code>;유(ゅ)</code> <code>;요(ょ)</code> <code>;ㅅ(っ)</code><br>
+            • 특수 소문자: <code>;카/까(ヵ)</code> <code>;케/캐/께/깨(ヶ)</code> <code>;와(ゎ)</code><br>
+            • 고어: <code>;위(ゐ)</code> <code>;웨/왜(ゑ)</code><br>
+            • 특수문자: <code>;.(…)</code> <code>;,(‥)</code> <code>;[(『)</code> <code>;](』)</code> <code>;h(←)</code> <code>;j(↓)</code> <code>;k(↑)</code> <code>;l(→)</code>
           </td>
         </tr>
         <tr>
-          <th>허용 범위 & 주의</th>
+          <th>1타 대기 & 주의</th>
           <td>
-            • <code>ㅜ/ㅡ</code> 통합, <code>ㅐ/ㅔ</code> 통합 (예: <code>애프루</code> → <code>えぷる</code>)<br>
-            • 쌍자음 허용: <code>ㄲ(か행)</code>, <code>ㅃ(ぱ행)</code>만 지원 (<code>ㄸ/ㅆ/ㅉ</code> 미지원)<br>
-            • 구글 IME 적용 시 기존 로마자 및 <code>z</code> 기호 단축키는 덮어씌워지므로, 적용 전 <b>파일로 내보내기</b>로 원본 백업을 권장합니다.
+            • 복합모음 조합 때문에 <code>오/우/호/후/코/쿠</code>는 1타 대기 후 다음 키·Space/Enter 시 정상 확정됩니다.<br>
+            • <code>ㅜ/ㅡ</code> 통합, <code>ㅐ/ㅔ</code> 통합, 쌍자음은 <code>ㄲ(か행)</code>·<code>ㅃ(ぱ행)</code>만 지원.
           </td>
         </tr>
       </table>
@@ -209,7 +212,6 @@
 </div>
 
 <script>
-// 기본 TSV 규칙 생성
 function buildDefaultTSV() {
   const lines = [
     // 기본 50음도 (청음)
@@ -244,10 +246,24 @@ function buildDefaultTSV() {
     "ei\tぢゃ\t", "eb\tぢゅ\t", "ey\tぢょ\t",
     "qi\tびゃ\t", "qb\tびゅ\t", "qy\tびょ\t",
     "vi\tぴゃ\t", "vb\tぴゅ\t", "vy\tぴょ\t", "Qi\tぴゃ\t", "Qb\tぴゅ\t", "Qy\tぴょ\t",
-    // 소문자
+    // 외래어 1타 조합
+    "xl\tてぃ\t", "xn\tとぅ\t", "xm\tとぅ\t", "xb\tてゅ\t",
+    "cp\tちぇ\t", "co\tちぇ\t",
+    "dnl\tうぃ\t", "dnp\tうぇ\t", "dno\tうぇ\t",
+    "tP\tしぇ\t", "wP\tじぇ\t",
+    ";qn\tゔ\t", ";qm\tゔ\t",
+    "ghk\tふぁ\t", "gnl\tふぃ\t", "gnp\tふぇ\t", "gno\tふぇ\t", "gnj\tふぉ\t",
+    "zhk\tくぁ\t", "znl\tくぃ\t", "znp\tくぇ\t", "zno\tくぇ\t", "znj\tくぉ\t",
+    // 소문자 · 특수 소문자 · 고어
     ";dk\tぁ\t", ";dl\tぃ\t", ";dn\tぅ\t", ";dm\tぅ\t", ";dp\tぇ\t", ";do\tぇ\t", ";dh\tぉ\t",
     ";di\tゃ\t", ";db\tゅ\t", ";dy\tょ\t", ";t\tっ\t",
-    // 받침 ん 단독 확정 및 동일 자음 연음 (으응아, 안나, 암마)
+    ";zk\tヵ\t", ";Rk\tヵ\t", ";zp\tヶ\t", ";zo\tヶ\t", ";Rp\tヶ\t", ";Ro\tヶ\t", ";dhk\tゎ\t",
+    ";dnl\tゐ\t", ";dnp\tゑ\t", ";dno\tゑ\t",
+    // 특수문자 단축키 (;)
+    ";.\t…\t", ";,\t‥\t", ";[\t『\t", ";]\t』\t",
+    ";h\t←\t", ";j\t↓\t", ";k\t↑\t", ";l\t→\t",
+    // 받침 ん 단독 확정 (Space/Enter 시 바로 확정) 및 2연타 / 동일 자음 연음
+    "s\tん\t", "a\tん\t", "d\tん\t",
     "ss\tん\t", "aa\tん\t", "dd\tん\t",
     "ddk\tんあ\t", "ddl\tんい\t", "ddn\tんう\t", "ddm\tんう\t", "ddp\tんえ\t", "ddo\tんえ\t", "ddh\tんお\t",
     "ddi\tんや\t", "ddb\tんゆ\t", "ddy\tんよ\t", "ddhk\tんわ\t", "ddnj\tんを\t",
@@ -286,7 +302,6 @@ function buildDefaultTSV() {
   return lines.join("\n");
 }
 
-// 엔진 상태
 let rules = new Map();
 let prefixes = new Set();
 let committed = "";
@@ -474,10 +489,13 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-// 초기화
 tsvEditor.value = buildDefaultTSV();
 loadRulesFromTSV(tsvEditor.value);
 render();
 </script>
 </body>
 </html>
+
+```
+
+실제 구글 일본어 입력기에 적용해서 써보신 뒤, 손에 안 맞거나 추가로 걸리는 조합이 있으면 말씀해 주세요.
