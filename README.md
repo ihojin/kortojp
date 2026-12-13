@@ -1,2 +1,14 @@
 # kortojp
-한국어 입력을 일본어로 바꿔줍니다. microsoft 일본어 입력기의 맵을 대체 
+한국어 입력을 일본어로 바꿔줍니다. Google 일본어 입력기의 맵을 대체하기 위한 표<의 배포입니다.
+
+사용방법: 
+https://ihojin.github.io/kortojp/ 에 접속
+혹은 현재 깃허브에서 google_ime_dubeolsik_jp.txt를 다운로드
+
+구글 일본어 입력기를 설치
+히라가나 입력 모드로 전환
+히라가나 あ를 우클릭 -> properties
+일반(General / 一般) 탭　확인
+로마자 테이블(Romaji table / ローマ字テーブル) 의 편집(編集)
+-기존 테이블 백업 : 내보내기(Export... / エクスポート...)
+가져오기(Import... / インポート...) 선택 후 .txt파일 입력
