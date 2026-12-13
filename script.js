@@ -85,7 +85,7 @@ class RomajiEngine {
 
     while (buf.length > 0 && guard++ < 100) {
       let matchedLen = 0;
-      for (let len = buf.length - 1; len >= 1; len--) {
+      for (let len = buf.length; len >= 1; len--) {
         if (this.rules.has(buf.slice(0, len))) {
           matchedLen = len;
           break;
