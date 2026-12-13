@@ -6,19 +6,12 @@ dp	え
 do	え	
 dh	お	
 zk	か	
-Rk	か	
 zl	き	
-Rl	き	
 zn	く	
 zm	く	
-Rn	く	
-Rm	く	
 zp	け	
 zo	け	
-Rp	け	
-Ro	け	
 zh	こ	
-Rh	こ	
 tk	さ	
 tl	し	
 tm	す	
@@ -95,25 +88,15 @@ qp	べ
 qo	べ	
 qh	ぼ	
 vk	ぱ	
-Qk	ぱ	
 vl	ぴ	
-Ql	ぴ	
 vn	ぷ	
 vm	ぷ	
-Qn	ぷ	
-Qm	ぷ	
 vp	ぺ	
 vo	ぺ	
-Qp	ぺ	
-Qo	ぺ	
 vh	ぽ	
-Qh	ぽ	
 zi	きゃ	
 zb	きゅ	
 zy	きょ	
-Ri	きゃ	
-Rb	きゅ	
-Ry	きょ	
 ti	しゃ	
 tb	しゅ	
 ty	しょ	
@@ -147,9 +130,102 @@ qy	びょ
 vi	ぴゃ	
 vb	ぴゅ	
 vy	ぴょ	
+Rk	か	
+RK	か	
+Rl	き	
+RL	き	
+Rn	く	
+RN	く	
+Rm	く	
+RM	く	
+Rp	け	
+RP	け	
+Ro	け	
+RO	け	
+Rh	こ	
+RH	こ	
+Ri	きゃ	
+RI	きゃ	
+Rb	きゅ	
+RB	きゅ	
+Ry	きょ	
+RY	きょ	
+Tk	さ	
+TK	さ	
+Tl	し	
+TL	し	
+Tn	す	
+TN	す	
+Tm	す	
+TM	す	
+Tp	せ	
+TP	せ	
+To	せ	
+TO	せ	
+Th	そ	
+TH	そ	
+Ti	しゃ	
+TI	しゃ	
+Tb	しゅ	
+TB	しゅ	
+Ty	しょ	
+TY	しょ	
+Ek	た	
+EK	た	
+El	てぃ	
+EL	てぃ	
+En	つ	
+EN	つ	
+Em	つ	
+EM	つ	
+Ep	て	
+EP	て	
+Eo	て	
+EO	て	
+Eh	と	
+EH	と	
+Eb	てゅ	
+EB	てゅ	
+Qk	ぱ	
+QK	ぱ	
+Ql	ぴ	
+QL	ぴ	
+Qn	ぷ	
+QN	ぷ	
+Qm	ぷ	
+QM	ぷ	
+Qp	ぺ	
+QP	ぺ	
+Qo	ぺ	
+QO	ぺ	
+Qh	ぽ	
+QH	ぽ	
 Qi	ぴゃ	
+QI	ぴゃ	
 Qb	ぴゅ	
+QB	ぴゅ	
 Qy	ぴょ	
+QY	ぴょ	
+Wk	ざ	
+WK	ざ	
+Wl	じ	
+WL	じ	
+Wn	ず	
+WN	ず	
+Wm	ず	
+WM	ず	
+Wp	ぜ	
+WP	ぜ	
+Wo	ぜ	
+WO	ぜ	
+Wh	ぞ	
+WH	ぞ	
+Wi	じゃ	
+WI	じゃ	
+Wb	じゅ	
+WB	じゅ	
+Wy	じょ	
+WY	じょ	
 xl	てぃ	
 xn	とぅ	
 xm	とぅ	
@@ -186,10 +262,13 @@ znj	くぉ
 ;t	っ	
 ;zk	ヵ	
 ;Rk	ヵ	
+;RK	ヵ	
 ;zp	ヶ	
 ;zo	ヶ	
 ;Rp	ヶ	
+;RP	ヶ	
 ;Ro	ヶ	
+;RO	ヶ	
 ;dhk	ゎ	
 ;dnl	ゐ	
 ;dnp	ゑ	
@@ -205,10 +284,6 @@ znj	くぉ
 s	ん	
 a	ん	
 d	ん	
-r	っ	
-t	っ	
-e	っ	
-q	っ	
 ss	ん	
 aa	ん	
 dd	ん	
@@ -247,16 +322,23 @@ aah	んも
 aai	んみゃ	
 aab	んみゅ	
 aay	んみょ	
+r	っ	
+t	っ	
+e	っ	
+q	っ	
 sr	ん	r
 sR	ん	R
 se	ん	e
+sE	ん	E
 sf	ん	f
 sa	ん	a
 sq	ん	q
 sQ	ん	Q
 st	ん	t
+sT	ん	T
 sd	ん	d
 sw	ん	w
+sW	ん	W
 sc	ん	c
 sz	ん	z
 sx	ん	x
@@ -275,12 +357,15 @@ ar	ん	r
 aR	ん	R
 as	ん	s
 ae	ん	e
+aE	ん	E
 af	ん	f
 aq	ん	q
 aQ	ん	Q
 at	ん	t
+aT	ん	T
 ad	ん	d
 aw	ん	w
+aW	ん	W
 ac	ん	c
 az	ん	z
 ax	ん	x
@@ -299,12 +384,15 @@ dr	ん	r
 dR	ん	R
 ds	ん	s
 de	ん	e
+dE	ん	E
 df	ん	f
 da	ん	a
 dq	ん	q
 dQ	ん	Q
 dt	ん	t
+dT	ん	T
 dw	ん	w
+dW	ん	W
 dc	ん	c
 dz	ん	z
 dx	ん	x
@@ -323,13 +411,16 @@ rr	っ	r
 rR	っ	R
 rs	っ	s
 re	っ	e
+rE	っ	E
 rf	っ	f
 ra	っ	a
 rq	っ	q
 rQ	っ	Q
 rt	っ	t
+rT	っ	T
 rd	っ	d
 rw	っ	w
+rW	っ	W
 rc	っ	c
 rz	っ	z
 rx	っ	x
@@ -348,13 +439,16 @@ tr	っ	r
 tR	っ	R
 ts	っ	s
 te	っ	e
+tE	っ	E
 tf	っ	f
 ta	っ	a
 tq	っ	q
 tQ	っ	Q
 tt	っ	t
+tT	っ	T
 td	っ	d
 tw	っ	w
+tW	っ	W
 tc	っ	c
 tz	っ	z
 tx	っ	x
@@ -373,13 +467,16 @@ er	っ	r
 eR	っ	R
 es	っ	s
 ee	っ	e
+eE	っ	E
 ef	っ	f
 ea	っ	a
 eq	っ	q
 eQ	っ	Q
 et	っ	t
+eT	っ	T
 ed	っ	d
 ew	っ	w
+eW	っ	W
 ec	っ	c
 ez	っ	z
 ex	っ	x
@@ -398,13 +495,16 @@ qr	っ	r
 qR	っ	R
 qs	っ	s
 qe	っ	e
+qE	っ	E
 qf	っ	f
 qa	っ	a
 qq	っ	q
 qQ	っ	Q
 qt	っ	t
+qT	っ	T
 qd	っ	d
 qw	っ	w
+qW	っ	W
 qc	っ	c
 qz	っ	z
 qx	っ	x
