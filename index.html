@@ -38,15 +38,26 @@
 
         <div
           id="editorBox"
+          tabindex="0"
           role="textbox"
           aria-multiline="true"
           aria-label="일본어 테스트 입력창"
           class="editor-box"
         >
-          <textarea id="mobileInput" class="mobile-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="일본어 테스트 입력"></textarea>
           <span id="placeholderText" class="placeholder">여기를 클릭하고 두벌식 자판으로 입력해 보세요...</span>
           <span id="committedText"></span><span id="bufferText" class="buffer"></span><span id="caret" class="caret hidden"></span>
         </div>
+
+        <input
+          id="mobileInput"
+          type="text"
+          class="mobile-input"
+          placeholder="모바일 입력 (여기를 터치해 가상 키보드로 입력)"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
 
         <div class="panel-footer">
           <div class="status-group">
