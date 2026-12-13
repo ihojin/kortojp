@@ -5,7 +5,7 @@
 https://ihojin.github.io/kortojp/ 에 접속
 혹은 현재 깃허브에서 google_ime_dubeolsik_jp.txt를 다운로드
 
-구글 일본어 입력기를 설치
+구글 일본어 입력기를 설치 <br>
 히라가나 입력 모드로 전환
 히라가나 あ를 우클릭 -> properties
 일반(General / 一般) 탭　확인
