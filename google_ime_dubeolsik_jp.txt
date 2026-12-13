@@ -1,0 +1,428 @@
+dk	あ	
+dl	い	
+dn	う	
+dm	う	
+dp	え	
+do	え	
+dh	お	
+zk	か	
+Rk	か	
+zl	き	
+Rl	き	
+zn	く	
+zm	く	
+Rn	く	
+Rm	く	
+zp	け	
+zo	け	
+Rp	け	
+Ro	け	
+zh	こ	
+Rh	こ	
+tk	さ	
+tl	し	
+tm	す	
+tn	す	
+tp	せ	
+to	せ	
+th	そ	
+xk	た	
+cl	ち	
+cm	つ	
+cn	つ	
+xp	て	
+xo	て	
+xh	と	
+sk	な	
+sl	に	
+sn	ぬ	
+sm	ぬ	
+sp	ね	
+so	ね	
+sh	の	
+gk	は	
+gl	ひ	
+gn	ふ	
+gm	ふ	
+gp	へ	
+go	へ	
+gh	ほ	
+ak	ま	
+al	み	
+an	む	
+am	む	
+ap	め	
+ao	め	
+ah	も	
+di	や	
+db	ゆ	
+dy	よ	
+fk	ら	
+fl	り	
+fn	る	
+fm	る	
+fp	れ	
+fo	れ	
+fh	ろ	
+dhk	わ	
+dnj	を	
+rk	が	
+rl	ぎ	
+rn	ぐ	
+rm	ぐ	
+rp	げ	
+ro	げ	
+rh	ご	
+wk	ざ	
+wl	じ	
+wm	ず	
+wn	ず	
+wp	ぜ	
+wo	ぜ	
+wh	ぞ	
+ek	だ	
+el	ぢ	
+en	づ	
+em	づ	
+ep	で	
+eo	で	
+eh	ど	
+qk	ば	
+ql	び	
+qn	ぶ	
+qm	ぶ	
+qp	べ	
+qo	べ	
+qh	ぼ	
+vk	ぱ	
+Qk	ぱ	
+vl	ぴ	
+Ql	ぴ	
+vn	ぷ	
+vm	ぷ	
+Qn	ぷ	
+Qm	ぷ	
+vp	ぺ	
+vo	ぺ	
+Qp	ぺ	
+Qo	ぺ	
+vh	ぽ	
+Qh	ぽ	
+zi	きゃ	
+zb	きゅ	
+zy	きょ	
+Ri	きゃ	
+Rb	きゅ	
+Ry	きょ	
+ti	しゃ	
+tb	しゅ	
+ty	しょ	
+ci	ちゃ	
+cb	ちゅ	
+cy	ちょ	
+si	にゃ	
+sb	にゅ	
+sy	にょ	
+gi	ひゃ	
+gb	ひゅ	
+gy	ひょ	
+ai	みゃ	
+ab	みゅ	
+ay	みょ	
+fi	りゃ	
+fb	りゅ	
+fy	りょ	
+ri	ぎゃ	
+rb	ぎゅ	
+ry	ぎょ	
+wi	じゃ	
+wb	じゅ	
+wy	じょ	
+ei	ぢゃ	
+eb	ぢゅ	
+ey	ぢょ	
+qi	びゃ	
+qb	びゅ	
+qy	びょ	
+vi	ぴゃ	
+vb	ぴゅ	
+vy	ぴょ	
+Qi	ぴゃ	
+Qb	ぴゅ	
+Qy	ぴょ	
+xl	てぃ	
+xn	とぅ	
+xm	とぅ	
+xb	てゅ	
+cp	ちぇ	
+co	ちぇ	
+dnl	うぃ	
+dnp	うぇ	
+dno	うぇ	
+tP	しぇ	
+wP	じぇ	
+;qn	ゔ	
+;qm	ゔ	
+ghk	ふぁ	
+gnl	ふぃ	
+gnp	ふぇ	
+gno	ふぇ	
+gnj	ふぉ	
+zhk	くぁ	
+znl	くぃ	
+znp	くぇ	
+zno	くぇ	
+znj	くぉ	
+;dk	ぁ	
+;dl	ぃ	
+;dn	ぅ	
+;dm	ぅ	
+;dp	ぇ	
+;do	ぇ	
+;dh	ぉ	
+;di	ゃ	
+;db	ゅ	
+;dy	ょ	
+;t	っ	
+;zk	ヵ	
+;Rk	ヵ	
+;zp	ヶ	
+;zo	ヶ	
+;Rp	ヶ	
+;Ro	ヶ	
+;dhk	ゎ	
+;dnl	ゐ	
+;dnp	ゑ	
+;dno	ゑ	
+;.	…	
+;,	‥	
+;[	『	
+;]	』	
+;h	←	
+;j	↓	
+;k	↑	
+;l	→	
+s	ん	
+a	ん	
+d	ん	
+r	っ	
+t	っ	
+e	っ	
+q	っ	
+ss	ん	
+aa	ん	
+dd	ん	
+ddk	んあ	
+ddl	んい	
+ddn	んう	
+ddm	んう	
+ddp	んえ	
+ddo	んえ	
+ddh	んお	
+ddi	んや	
+ddb	んゆ	
+ddy	んよ	
+ddhk	んわ	
+ddnj	んを	
+ddnl	んうぃ	
+ddnp	んうぇ	
+ddno	んうぇ	
+ssk	んな	
+ssl	んに	
+ssn	んぬ	
+ssm	んぬ	
+ssp	んね	
+sso	んね	
+ssh	んの	
+ssi	んにゃ	
+ssb	んにゅ	
+ssy	んにょ	
+aak	んま	
+aal	んみ	
+aan	んむ	
+aam	んむ	
+aap	んめ	
+aao	んめ	
+aah	んも	
+aai	んみゃ	
+aab	んみゅ	
+aay	んみょ	
+sr	ん	r
+sR	ん	R
+se	ん	e
+sf	ん	f
+sa	ん	a
+sq	ん	q
+sQ	ん	Q
+st	ん	t
+sd	ん	d
+sw	ん	w
+sc	ん	c
+sz	ん	z
+sx	ん	x
+sv	ん	v
+sg	ん	g
+s.	ん	.
+s,	ん	,
+s-	ん	-
+s[	ん	[
+s]	ん	]
+s/	ん	/
+s!	ん	!
+s?	ん	?
+s~	ん	~
+ar	ん	r
+aR	ん	R
+as	ん	s
+ae	ん	e
+af	ん	f
+aq	ん	q
+aQ	ん	Q
+at	ん	t
+ad	ん	d
+aw	ん	w
+ac	ん	c
+az	ん	z
+ax	ん	x
+av	ん	v
+ag	ん	g
+a.	ん	.
+a,	ん	,
+a-	ん	-
+a[	ん	[
+a]	ん	]
+a/	ん	/
+a!	ん	!
+a?	ん	?
+a~	ん	~
+dr	ん	r
+dR	ん	R
+ds	ん	s
+de	ん	e
+df	ん	f
+da	ん	a
+dq	ん	q
+dQ	ん	Q
+dt	ん	t
+dw	ん	w
+dc	ん	c
+dz	ん	z
+dx	ん	x
+dv	ん	v
+dg	ん	g
+d.	ん	.
+d,	ん	,
+d-	ん	-
+d[	ん	[
+d]	ん	]
+d/	ん	/
+d!	ん	!
+d?	ん	?
+d~	ん	~
+rr	っ	r
+rR	っ	R
+rs	っ	s
+re	っ	e
+rf	っ	f
+ra	っ	a
+rq	っ	q
+rQ	っ	Q
+rt	っ	t
+rd	っ	d
+rw	っ	w
+rc	っ	c
+rz	っ	z
+rx	っ	x
+rv	っ	v
+rg	っ	g
+r.	っ	.
+r,	っ	,
+r-	っ	-
+r[	っ	[
+r]	っ	]
+r/	っ	/
+r!	っ	!
+r?	っ	?
+r~	っ	~
+tr	っ	r
+tR	っ	R
+ts	っ	s
+te	っ	e
+tf	っ	f
+ta	っ	a
+tq	っ	q
+tQ	っ	Q
+tt	っ	t
+td	っ	d
+tw	っ	w
+tc	っ	c
+tz	っ	z
+tx	っ	x
+tv	っ	v
+tg	っ	g
+t.	っ	.
+t,	っ	,
+t-	っ	-
+t[	っ	[
+t]	っ	]
+t/	っ	/
+t!	っ	!
+t?	っ	?
+t~	っ	~
+er	っ	r
+eR	っ	R
+es	っ	s
+ee	っ	e
+ef	っ	f
+ea	っ	a
+eq	っ	q
+eQ	っ	Q
+et	っ	t
+ed	っ	d
+ew	っ	w
+ec	っ	c
+ez	っ	z
+ex	っ	x
+ev	っ	v
+eg	っ	g
+e.	っ	.
+e,	っ	,
+e-	っ	-
+e[	っ	[
+e]	っ	]
+e/	っ	/
+e!	っ	!
+e?	っ	?
+e~	っ	~
+qr	っ	r
+qR	っ	R
+qs	っ	s
+qe	っ	e
+qf	っ	f
+qa	っ	a
+qq	っ	q
+qQ	っ	Q
+qt	っ	t
+qd	っ	d
+qw	っ	w
+qc	っ	c
+qz	っ	z
+qx	っ	x
+qv	っ	v
+qg	っ	g
+q.	っ	.
+q,	っ	,
+q-	っ	-
+q[	っ	[
+q]	っ	]
+q/	っ	/
+q!	っ	!
+q?	っ	?
+q~	っ	~
+-	ー	
+,	、	
+.	。	
+[	「	
+]	」	
+/	・	
+~	〜	
